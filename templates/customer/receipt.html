@@ -1,0 +1,29 @@
+{% extends "components/base.html" %}
+{% block title %}Receipt #{{ sale.sale_id }}{% endblock %}
+{% block nav %}{% include "components/nav_customer.html" %}{% endblock %}
+{% block content %}
+<div class="card receipt">
+  <h2>🧾 <span data-i18n="receipt_title">Receipt</span></h2>
+  <p><span data-i18n="receipt_no">Receipt No.</span>: #{{ sale.sale_id }}<br>
+     <span data-i18n="date">Date</span>: {{ sale.sale_date }}</p>
+  <table>
+    <thead><tr><th data-i18n="col_product">Product</th><th data-i18n="col_qty">Qty</th><th data-i18n="col_price">Price</th><th data-i18n="col_subtotal">Subtotal</th></tr></thead>
+    <tbody>
+    {% for i in items %}
+      <tr><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>{{ '%.2f'|format(i.price) }}</td><td>{{ '%.2f'|format(i.price * i.quantity) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="total"><span data-i18n="total">Total</span>: {{ currency }} {{ '%.2f'|format(sale.total) }}</div>
+  {% if payment %}
+  <p class="paid-box">✅ <b data-i18n="receipt_paid">Paid</b> - {{ currency }} {{ '%.2f'|format(payment.amount) }}<br>
+     <span class="muted"><span data-i18n="pay_method">Payment method</span>: <b>{{ payment.method }}</b></span></p>
+  {% endif %}
+  <p class="center" data-i18n="thanks">Thank you for shopping with us!</p>
+  <div class="row noprint">
+    <button onclick="window.print()" data-i18n="print">Print</button>
+    <button class="primary" onclick="location='/'" data-i18n="new_customer">New customer</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script>onReady(function(){});</script>{% endblock %}

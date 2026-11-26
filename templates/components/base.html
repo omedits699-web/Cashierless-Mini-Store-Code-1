@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="csrf" content="{{ csrf_token() }}">
+  <meta name="currency" content="{{ currency }}">
+  <title>{% block title %}Cashierless Mini Store{% endblock %}</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <script>
+    /* Apply the saved or system theme before first paint (no flash) */
+    try {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/static/images/logo.svg" alt="" width="30" height="30"><span data-i18n="app_name">Cashierless Mini Store</span></a>
+  <nav>
+    {% block nav %}{% endblock %}
+    <select id="langSel" aria-label="Language"><option value="en">English</option></select>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+  </nav>
+</header>
+{% block content %}{% endblock %}
+<div id="toast" class="toast" role="status"></div>
+<script src="/static/js/common.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

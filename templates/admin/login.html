@@ -1,0 +1,16 @@
+{% extends "components/base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block nav %}<a href="/" data-i18n="nav_store">Store</a>{% endblock %}
+{% block content %}
+<div class="wide" style="max-width:420px;margin-top:48px">
+  <form class="card form" method="post" action="/admin/login">
+    <h2>Admin Login</h2>
+    {% if error %}<p class="msg err">{{ error }}</p>{% endif %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username</label><input name="username" autocomplete="username" required maxlength="50">
+    <label>Password</label><input name="password" type="password" autocomplete="current-password" required>
+    <br><br><button class="primary full">Login</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script>onReady(function(){});</script>{% endblock %}

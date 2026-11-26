@@ -1,0 +1,8 @@
+<section class="card chat" id="chat" data-admin="{{ 'true' if chat_admin else 'false' }}">
+  <h2>💬 <span data-i18n="chat_title">Store Assistant</span></h2>
+  <div id="chatLog" class="log"></div>
+  <div class="row">
+    <input id="chatInput" data-i18n-ph="chat_ph" placeholder="Ask about any product..." maxlength="500">
+    <button id="chatSend" class="primary" data-i18n="send">Send</button>
+  </div>
+</section>

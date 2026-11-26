@@ -1,0 +1,21 @@
+{% extends "components/base.html" %}
+{% block nav %}{% include "components/nav_customer.html" %}{% endblock %}
+{% block content %}
+<div class="wide" style="margin-top:24px">
+  <section class="card">
+    <h2 data-i18n="products_title">Browse Products</h2>
+    <div class="filters">
+      <input id="q" data-i18n-ph="search_ph" placeholder="Search by name or barcode">
+      <select id="category"><option value="" data-i18n="all_categories">All categories</option></select>
+      <select id="status">
+        <option value="" data-i18n="all_stock">All stock levels</option>
+        <option value="in" data-i18n="status_in">In stock</option>
+        <option value="low" data-i18n="status_low">Low stock</option>
+        <option value="out" data-i18n="status_out">Out of stock</option>
+      </select>
+    </div>
+    <div id="grid" class="product-grid"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/products.js"></script>{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "components/base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block nav %}{% include "components/nav_admin.html" %}{% endblock %}
+{% block content %}
+<div class="wide" style="margin-top:24px"><div class="stats" id="stats"></div></div>
+<main class="grid">
+  <section class="card"><h2>Revenue - last 7 days</h2><div id="daily"></div></section>
+  <section class="card"><h2>Revenue by category</h2>
+    <div class="donut-wrap"><div id="donut" class="donut"></div><ul id="legend" class="legend"></ul></div>
+  </section>
+  <section class="card"><h2>🤖 AI insights</h2>
+    <ul id="insights" class="insights"></ul>
+    <p id="insightSrc" class="msg muted"></p>
+    <div class="row"><button id="insRefresh">Refresh</button><button id="insAi" class="primary">Ask AI</button></div>
+  </section>
+  <section class="card"><h2>Low / empty stock alerts</h2><div id="alerts"></div></section>
+  <section class="card"><h2>Top products</h2>
+    <table id="top"><thead><tr><th>Product</th><th>Sold</th><th>Revenue</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section class="card"><h2>Recent sales</h2>
+    <table id="recent"><thead><tr><th>#</th><th>Date</th><th>Total</th></tr></thead><tbody></tbody></table><br>
+    <a href="/api/admin/reports/export.csv"><button>Export CSV</button></a>
+  </section>
+</main>
+<div class="wide">{% set chat_admin = True %}{% include "components/chat.html" %}</div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/chat.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
